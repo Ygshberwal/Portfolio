@@ -1,5 +1,50 @@
 /* An asset-led refinement of the existing layout, not a new visual system. */
 @layer refinements {
+  /* Editorial type roles: preserve the established faces while keeping
+     supporting and metadata text comfortably legible at every breakpoint. */
+  .eyebrow,
+  .micro,
+  .experience-meta,
+  .cover-meta,
+  .cover-bottom,
+  .project-intro .micro,
+  .credentials .micro,
+  .skills-heading .micro,
+  .skill-group > .micro,
+  .education-list .micro,
+  .paper-meta,
+  .paper-status,
+  figcaption,
+  .small-copy {
+    font-size: max(var(--type-meta), 0.75rem);
+    line-height: 1.55;
+  }
+
+  .eyebrow,
+  .micro,
+  .experience-meta,
+  .cover-meta,
+  .cover-bottom,
+  .credentials .micro,
+  .skills-heading .micro,
+  .skill-group > .micro,
+  .education-list .micro {
+    font-size: max(var(--type-label), 0.6875rem);
+  }
+
+  .small-copy { font-size: max(var(--type-meta), 0.75rem); }
+
+  .section-heading > p,
+  .experience > p:not(.role),
+  .about-copy p + p,
+  .paper-summary,
+  .beyond-note,
+  .personal-chapter p,
+  .contact-bottom p {
+    font-size: max(var(--type-supporting), 0.8125rem);
+    line-height: 1.75;
+  }
+
   figcaption {
     color: var(--muted);
     font-size: 10px;

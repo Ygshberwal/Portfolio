@@ -10,6 +10,7 @@ test('homepage is accessible, renders the portrait, and exposes professional lin
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Complex systems.');
   await expect(page.locator('.hero-portrait img')).toBeVisible();
   await expect(page.locator('.engineering-index')).toHaveCount(0);
+  await expect(page.locator('a[href="/#contact"]')).toHaveCount(2);
   await expect(page.locator('.hero-socials').getByRole('link', { name: 'LinkedIn' })).toBeVisible();
   await page.getByText('A closer look at the engineering', { exact: false }).click();
   await expect(page.getByText(/Integrated rate limiting across 18 APIs/)).toBeVisible();

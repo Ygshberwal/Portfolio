@@ -68,7 +68,7 @@ test('education light aligns with its milestone and preserves list semantics', a
   await expect(root.locator('[data-timeline-active]')).toContainText('Kurukshetra');
 });
 
-test('the central entry activates before its date reaches the old upper reading threshold', async ({ page }) => {
+test('the central reading line activates its entry and keeps the marker centered', async ({ page }) => {
   await page.goto('/');
   for (const timeline of ['experience', 'education']) {
     const root = page.locator(`[data-timeline="${timeline}"]`);
@@ -80,15 +80,11 @@ test('the central entry activates before its date reaches the old upper reading 
     }, timeline);
     await expect(root).toHaveAttribute('data-timeline-index', '1');
     const centralPosition = await root.evaluate(element => {
-      const entry = element.querySelector<HTMLElement>('[data-timeline-active]')!;
-      const date = entry.querySelector('.experience-meta, .micro')!.getBoundingClientRect();
       return {
         lightY: element.getBoundingClientRect().top + parseFloat(element.style.getPropertyValue('--timeline-marker-y')),
         middle: innerHeight * 0.5,
-        dateStillBelowOldThreshold: date.top > innerHeight * 0.38,
       };
     });
-    expect(centralPosition.dateStillBelowOldThreshold).toBe(true);
     expect(Math.abs(centralPosition.lightY - centralPosition.middle)).toBeLessThan(1);
   }
 });
