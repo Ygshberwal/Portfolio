@@ -144,7 +144,7 @@ export const projects: Project[] = [
   {
     slug: 'megamart', title: 'MegaMart Capstone', category: 'Data engineering',
     subtitle: 'Raw retail data to analysis-ready tables.',
-    summary: 'A learning capstone tracing retail data through ingestion, validation, cleaning, sales and inventory analysis, and dashboard-ready exports.',
+    summary: 'A PySpark retail-data capstone that moves raw files through validation and cleaning into sales, inventory, and dashboard-ready datasets.',
     repo: 'MegaMart_Capstone', stack: ['PySpark', 'Spark SQL', 'Databricks', 'Delta tables'], tone: 'mint', mark: 'M',
     problem: 'Raw retail files need consistent validation and transformation before they can support useful reporting on sales, inventory, and suppliers.',
     approach: 'Organized the work into notebooks for ingestion, validation, cleaning, sales analysis, inventory analysis, dashboard data, and exports. The repository contains raw, silver, and dashboard CSV outputs.',
@@ -155,7 +155,7 @@ export const projects: Project[] = [
   {
     slug: 'order-management', title: 'Inventory & Order Management', category: 'Backend & systems',
     subtitle: 'The business rules behind an order.',
-    summary: 'A full-stack assignment connecting products, customers, orders, and inventory with server-calculated totals and stock checks.',
+    summary: 'A FastAPI and React ordering assignment where the API calculates order totals and checks stock against PostgreSQL records.',
     repo: 'EtharaOMS', stack: ['FastAPI', 'React', 'PostgreSQL', 'SQLAlchemy', 'Docker'], tone: 'slate', mark: 'O',
     problem: 'Order entry needs to keep product inventory and customer records connected, and business rules should be enforced by the server rather than only by the interface.',
     approach: 'Built a FastAPI and React assignment with endpoints and interfaces for customers, products, orders, and dashboard statistics. PostgreSQL supplies persistence, with Docker Compose for a reproducible setup.',
@@ -166,7 +166,7 @@ export const projects: Project[] = [
   {
     slug: 'attendance', title: 'AI Attendance Management', category: 'Computer vision',
     subtitle: 'From a classroom photo or video to an attendance record.',
-    summary: 'An AI-assisted attendance system for identifying students from classroom photos or videos and recording attendance against a class and lecture date.',
+    summary: 'A classroom attendance prototype that connects a Flask course workflow to a separate video face-recognition service and stores matched roll numbers by lecture date.',
     repo: 'AMS', stack: ['Python', 'Flask', 'SQLite', 'DeepFace', 'YOLO'], tone: 'sand', mark: 'A',
     problem: 'Taking attendance student by student interrupts a classroom session. I explored using classroom photos or videos to recognize the students present and turn that visual input into a saved attendance record.',
     approach: 'Combined a Flask application, student and instructor interfaces, and a face-recognition pipeline using detection and embedding matching. The inspected web integration sends classroom video to a separate recognition service, receives matched student roll numbers, and saves attendance with the course and lecture date. Photo/video-based attendance is the project scope; the public API inspected here specifically demonstrates the video workflow.',
@@ -177,7 +177,7 @@ export const projects: Project[] = [
   {
     slug: 'kavylm', title: 'KavyLM', category: 'Language research',
     subtitle: 'An experiment in Hindi and rhyme.',
-    summary: 'Python and notebook experiments exploring Hindi poetry generation, BERT-related modeling, and rhyme-oriented word processing.',
+    summary: 'A small Hindi NLP exploration: BERT-related notebook experiments alongside scripts for working with rhyming words.',
     repo: 'KavyLM', stack: ['Python', 'Jupyter', 'Hindi NLP'], tone: 'sand', mark: 'क',
     problem: 'Creative language generation opens a different set of questions from conventional classification, particularly around poetic language and rhyme.',
     approach: 'Explored Hindi language-model experiments alongside rhyme-processing utilities. The public repository includes BERT-related scripts and a modeling notebook.',
@@ -188,7 +188,7 @@ export const projects: Project[] = [
   {
     slug: 'grocery', title: 'Grocery Web App', category: 'Product engineering',
     subtitle: 'A foundation in full-stack workflows.',
-    summary: 'An academic Flask application covering product and category management, inventory, pricing, and customer shopping workflows.',
+    summary: 'An academic Flask and SQLite app with separate manager and customer flows for catalog, inventory, pricing, and shopping-cart tasks.',
     repo: 'Grocery-App-', stack: ['Python', 'Flask', 'SQLite', 'HTML', 'CSS'], tone: 'mint', mark: 'G',
     problem: 'A grocery application serves two different audiences: administrators managing the catalog and customers browsing and shopping.',
     approach: 'Built server routes and templates around those administrative and customer workflows, with SQLite persistence.',
@@ -199,7 +199,7 @@ export const projects: Project[] = [
   {
     slug: 'tic-tac-toe', title: 'Tic-Tac-Toe AI', category: 'Algorithms',
     subtitle: 'A small game. A search problem underneath.',
-    summary: 'A browser game with single-player and local multiplayer modes, backed by a JavaScript minimax implementation.',
+    summary: 'A vanilla JavaScript browser game with local multiplayer and a separate minimax module for computer-player moves.',
     repo: 'Tic-Tac-Toe-AI', stack: ['JavaScript', 'HTML', 'CSS', 'Minimax'], tone: 'slate', mark: '×',
     problem: 'A compact game provides a tangible way to explore how a search algorithm evaluates possible future moves.',
     approach: 'Built the interface and move logic in vanilla JavaScript, HTML, and CSS, with a separate minimax implementation for computer-player decisions.',

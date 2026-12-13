@@ -80,6 +80,17 @@
     display: block;
   }
 
+  /* Without an authentic screenshot, keep the cover a quiet index tab rather
+     than giving a single decorative glyph the visual weight of product UI. */
+  .project-cover:not(.has-screenshot) .cover-art {
+    justify-items: start;
+    padding-inline: 0;
+  }
+
+  .project-cover:not(.has-screenshot) .cover-monogram {
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
   .has-screenshot .screenshot-frame {
     position: absolute;
     inset: 18px 0;
@@ -91,7 +102,6 @@
     align-items: center;
     justify-content: center;
     background: transparent;
-    transition: transform 350ms ease;
   }
 
   .screenshot-frame img {
@@ -103,10 +113,6 @@
     border: 1px solid rgb(32 40 32 / 12%);
     border-radius: 2px;
     box-shadow: 0 12px 28px -18px rgb(32 40 32 / 28%);
-  }
-
-  .cover-link:hover .screenshot-frame {
-    transform: translateY(-3px);
   }
 
   .supporting-work {
@@ -556,6 +562,10 @@
     gap: 12px 28px;
   }
 
+  .case-study > .project-cover:not(.has-screenshot) {
+    aspect-ratio: 3.5;
+  }
+
   .featured-project .project-actions {
     margin-top: 13px;
     padding-top: 8px;
@@ -672,6 +682,9 @@
   }
 
   @media (max-width: 760px) {
+    .project-cover:not(.has-screenshot) .cover-art { padding-block: 12px; }
+    .project-cover:not(.has-screenshot) .cover-monogram { font-size: 3.75rem; }
+    .case-study > .project-cover:not(.has-screenshot) { aspect-ratio: 1.8; }
     .hero-portrait { width: min(100%, 300px); margin: 0 auto 32px; }
     .hero-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 320px; margin-top: 14px; gap: 0 18px; }
     .hero-socials a { font-size: 12px; }
@@ -720,7 +733,10 @@
 
   @media (prefers-reduced-motion: reduce) {
     .screenshot-frame { transition: none; }
-    .cover-link:hover .screenshot-frame { transform: none; }
+  }
+
+  @media (hover: none) {
+    .cover-link-arrow { opacity: 1; transform: none; }
   }
 
   @media print {
