@@ -94,7 +94,7 @@ export const projects: Project[] = [
     summary: 'Task planning and habit tracking, brought into one full-stack workspace. From drag-and-drop boards to a Canvas-based radial habit tracker.',
     repo: 'FlowBoard', stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker'], tone: 'mint', mark: '↗', featured: true,
     problem: 'I wanted one place to organize my tasks and keep myself consistent with a routine. I built the planner for my day-to-day work, then added a habits section to keep track of the things I wanted to do regularly.',
-    ownerStory: 'FlowBoard started as a personal project, and I now use it every day. Bringing my tasks and habits into one place has made both my professional and personal life easier to organize.',
+    ownerStory: 'FlowBoard started as a personal project, and I now use it every day to keep task planning and recurring habits in one workspace.',
     approach: 'Built a React and TypeScript frontend backed by asynchronous FastAPI endpoints, SQLAlchemy, and PostgreSQL. The interface includes customizable task boards, comments, habit tracking, a radial Canvas visualization, and an annual activity heatmap.',
     decisions: [
       { title: 'Immediate feedback, with a way back', text: 'Task moves update the TanStack Query cache optimistically. The previous board state is retained for rollback if the API request fails, and the query is invalidated after settlement.' },
@@ -110,7 +110,7 @@ export const projects: Project[] = [
   {
     slug: 'vehicle-parking', title: 'Vehicle Parking App', category: 'Backend & systems',
     subtitle: 'From available spaces to completed bookings.',
-    summary: 'A multi-user parking application with separate administrator and driver workflows, database-backed reservations, reporting, and background jobs.',
+    summary: 'A multi-user parking application with administrator and driver workflows, reservations, reporting, and background jobs in the full local setup.',
     repo: 'Vehicle-Parking-App', stack: ['Python', 'Flask', 'Vue.js', 'SQLAlchemy', 'Redis', 'Celery'], tone: 'slate', mark: 'P', featured: true,
     problem: 'Parking management involves more than displaying empty spots: users need booking and release workflows, while administrators need capacity controls and a clear view of activity.',
     ownerStory: 'This started as a college project. I built the original coursework implementation end-to-end without AI assistance, in line with the academic rules, then continued developing it around my own needs. I am now exploring how to take it further as a commercial product.',
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     summary: 'Sequence-to-sequence research into restoring Vedic pitch accents, comparing subword and byte-level language models on 32,864 curated sentences.',
     repo: 'PitchPrediction', stack: ['Python', 'PyTorch', 'ByT5', 'mBART', 'NLP'], tone: 'sand', mark: 'अ', featured: true,
     problem: 'Digitized Vedic Sanskrit can lose the accent marks that carry important information. Restoring them requires attention to individual characters and their surrounding context.',
-    approach: 'Curated 32,864 pitch-annotated sentences from SanskritDoc and evaluated mBART, SanskritByT5, and ByT5 under single-sentence and context-aware sequence-to-sequence formulations. The manuscript reports a 70/15/15 train/validation/test split, with pitch edit distance, pitch F1, exact match, and character-level corpus BLEU for evaluation.',
+    approach: 'The manuscript describes a 32,864-sentence SanskritDoc dataset and compares mBART, SanskritByT5, and ByT5 in single-sentence and context-aware sequence-to-sequence experiments. It reports a 70/15/15 train/validation/test split and evaluates pitch edit distance, pitch F1, exact match, and character-level corpus BLEU.',
     decisions: [
       { title: 'Evaluate more than fluent output', text: 'BLEU, pitch-level F1, and sentence exact match describe different aspects of restoration. A single score is not a substitute for looking at accent-level errors.' },
       { title: 'Byte-level models and a useful negative result', text: 'In the manuscript’s single-sentence experiments, ByT5 reports 84.89 corpus BLEU, 0.78 pitch F1, and 58.77% exact match. Adding an accented reference sentence did not consistently improve the other models; the paired ByT5 setup exceeded input-length constraints. More context was not automatically better.' },
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     problem: 'Raw retail files need consistent validation and transformation before they can support useful reporting on sales, inventory, and suppliers.',
     approach: 'Organized the work into notebooks for ingestion, validation, cleaning, sales analysis, inventory analysis, dashboard data, and exports. The repository contains raw, silver, and dashboard CSV outputs.',
     decisions: [{ title: 'Make the transformation stages visible', text: 'Separate notebooks and named bronze/silver stages make the route from source data to reporting outputs explicit.' }, { title: 'Validate before analysis', text: 'The documented flow checks nulls, duplicate records, invalid values, dates, and referential integrity before building analysis datasets.' }],
-    limitation: 'An independent learning project, not a production pipeline for a real retail client. The public repository contains dashboard-ready data; a finished Power BI dashboard is not independently verified.',
+    limitation: 'An independent learning project, not a production pipeline for a real retail client. The repository provides dashboard-ready data; a finished Power BI dashboard is not claimed.',
     evidence: [{ label: 'Pipeline outline', path: 'notebooks/README.ipynb' }, { label: 'Validation notebook', path: 'notebooks/02_data_validation.ipynb' }, { label: 'Dashboard datasets', path: 'data/dashboard' }],
   },
   {
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     problem: 'Order entry needs to keep product inventory and customer records connected, and business rules should be enforced by the server rather than only by the interface.',
     approach: 'Built a FastAPI and React assignment with endpoints and interfaces for customers, products, orders, and dashboard statistics. PostgreSQL supplies persistence, with Docker Compose for a reproducible setup.',
     decisions: [{ title: 'Calculate totals on the server', text: 'Order creation computes quantity × product price on the backend and rejects a request when the recorded stock is insufficient.' }, { title: 'Connect order changes to inventory', text: 'Creation decrements stock; deletion restores it. This illustrates a basic inventory lifecycle without claiming a concurrency-safe commercial ordering system.' }],
-    limitation: 'Built as a full-stack assignment, separate from employer work. The stock-checking implementation needs stronger transactional handling before it could safely support concurrent purchases in a production system.',
+    limitation: 'Built as a full-stack assignment, not presented here as an employer deliverable. The stock-checking implementation needs stronger transactional handling before it could safely support concurrent purchases in a production system.',
     evidence: [{ label: 'Order API', path: 'backend/app/api/orders.py' }, { label: 'Project documentation', path: 'README.md' }],
   },
   {
@@ -179,8 +179,8 @@ export const projects: Project[] = [
     subtitle: 'An experiment in Hindi and rhyme.',
     summary: 'A small Hindi NLP exploration: BERT-related notebook experiments alongside scripts for working with rhyming words.',
     repo: 'KavyLM', stack: ['Python', 'Jupyter', 'Hindi NLP'], tone: 'sand', mark: 'क',
-    problem: 'Creative language generation opens a different set of questions from conventional classification, particularly around poetic language and rhyme.',
-    approach: 'Explored Hindi language-model experiments alongside rhyme-processing utilities. The public repository includes BERT-related scripts and a modeling notebook.',
+    problem: 'I explored Hindi language-modeling and rhyme as connected problems: a language model can produce text, while rhyme utilities help examine sound patterns in Hindi words.',
+    approach: 'The repository contains BERT-related scripts, a modeling notebook, and rhyme-processing utilities. It documents an exploration rather than a reproducible poetry-generation workflow.',
     decisions: [{ title: 'Language tooling alongside modeling', text: 'Rhyme-related scripts sit alongside modeling experiments, reflecting an interest in the linguistic structure around generated poetry.' }],
     limitation: 'An exploratory code repository rather than a deployed poetry-generation service. Documentation is limited; no generated samples or verified model-quality benchmark are presented here.',
     evidence: [{ label: 'Modeling notebook', path: 'models.ipynb' }, { label: 'Rhyme utilities', path: 'RhymingWords.py' }],
@@ -190,7 +190,7 @@ export const projects: Project[] = [
     subtitle: 'A foundation in full-stack workflows.',
     summary: 'An academic Flask and SQLite app with separate manager and customer flows for catalog, inventory, pricing, and shopping-cart tasks.',
     repo: 'Grocery-App-', stack: ['Python', 'Flask', 'SQLite', 'HTML', 'CSS'], tone: 'mint', mark: 'G',
-    problem: 'A grocery application serves two different audiences: administrators managing the catalog and customers browsing and shopping.',
+    problem: 'The academic brief called for separate workflows for the person maintaining the grocery catalog and the customer selecting items.',
     approach: 'Built server routes and templates around those administrative and customer workflows, with SQLite persistence.',
     decisions: [{ title: 'Build around distinct user tasks', text: 'Separate manager and customer templates organize catalog operations, shopping, and cart interactions around their intended users.' }],
     limitation: 'A foundational academic application, not a commercial e-commerce platform. Payment processing, customer adoption, and production security are not claimed.',
@@ -201,8 +201,8 @@ export const projects: Project[] = [
     subtitle: 'A small game. A search problem underneath.',
     summary: 'A vanilla JavaScript browser game with local multiplayer and a separate minimax module for computer-player moves.',
     repo: 'Tic-Tac-Toe-AI', stack: ['JavaScript', 'HTML', 'CSS', 'Minimax'], tone: 'slate', mark: '×',
-    problem: 'A compact game provides a tangible way to explore how a search algorithm evaluates possible future moves.',
-    approach: 'Built the interface and move logic in vanilla JavaScript, HTML, and CSS, with a separate minimax implementation for computer-player decisions.',
+    problem: 'Tic-tac-toe is small enough to inspect the future moves a search algorithm considers before choosing a move.',
+    approach: 'Built the browser interface and game logic in vanilla JavaScript, HTML, and CSS. A separate minimax module evaluates candidate moves for the computer player.',
     decisions: [{ title: 'A visible application of search', text: 'The dedicated minimax module connects an algorithmic decision process to an interactive browser interface.' }],
     limitation: 'A small foundational project with a public browser demo. No claim of an unbeatable opponent is made without exhaustive game-state testing.',
     play: 'https://ygshberwal.github.io/Tic-Tac-Toe-AI/',
@@ -238,14 +238,14 @@ export interface Experience {
 export const experience: Experience[] = [
   {
     company: 'KPI Partners', role: 'Data Engineer I', dates: 'Aug 2026 — Present', location: 'Bengaluru', current: true,
-    summary: 'Hands-on training and independent data engineering projects using SQL, PySpark, and Databricks. Practicing data transformation, validation, and distributed processing through retail and NYC Taxi analytics projects.',
+    summary: 'Structured training in SQL, PySpark, and Databricks alongside independent data engineering exercises in retail and NYC Taxi analytics.',
     tags: ['PySpark', 'SQL', 'Databricks'],
     detail: {
       label: "What I've been working on",
       items: [
         'Structured learning in SQL, PySpark, Databricks, Azure Data Factory, dbt, and ETL testing.',
-        'Independent NYC Taxi analytics work processing 2.96 million records.',
-        'MegaMart capstone: retail data ingestion, quality checks, transformations, and dashboard-ready outputs.',
+        'Independent NYC Taxi analytics exercise processing 2.96 million records.',
+        'Independent MegaMart capstone: retail data ingestion, quality checks, transformations, and dashboard-ready outputs.',
       ],
       link: { label: 'Explore the capstone', href: '/work/megamart/' },
     },
