@@ -44,6 +44,14 @@ The browser suite starts its own static test server on port 4322. Screenshots ar
 
 The optimized images in `public/images/`, sharing artwork, and approved `public/resume.pdf` are committed. A fresh clone can build and test without any private originals, API keys, or environment variables.
 
+### Updating the résumé
+
+1. Save the approved, up-to-date PDF as **`public/resume.pdf`**, replacing the existing file. Keep this exact path and filename; the site links to `/resume.pdf` and downloads it as `Yogesh_Berwal_Resume.pdf`.
+2. Check that the PDF opens correctly, then run `npm run build` and `npm test`.
+3. Commit and deploy the replacement PDF with the code changes. The deployed file is what visitors download.
+
+If `public/resume.pdf` is missing or the URL responds with something that is not a valid PDF, résumé links show an availability message rather than downloading the error response as a PDF. Restore the file at the path above to enable downloads again. The optional `npm run images` workflow can also copy the approved PDF from its private source; see [Optional asset regeneration](#optional-asset-regeneration).
+
 ### Optional asset regeneration
 
 `npm run images` prepares selected responsive WebP images, strips EXIF/GPS metadata, and copies the approved résumé without altering it. This maintainer command requires the original `photos/` folder and source PDF, which are intentionally Git-ignored. Restore them locally or set `PHOTO_SOURCE_DIR` and `RESUME_SOURCE_PATH`. It is **not** required for a normal build or test run.
@@ -59,7 +67,7 @@ On desktop viewports at least 1100 × 740, scroll through Selected Work to move 
 Selected photos/screenshots are integrated. The image preparation script is an explicit allowlist; it never publishes the entire `photos/` directory. Additional photography can be added later. Paper presentation/acceptance details are confirmed; publication remains pending.
 
 1. Review the integrated portrait, hockey/trekking/travel images, and full application screenshots. Add authored photography and cricket photos later if desired.
-2. Review the approved résumé before public launch. To update it, replace `public/resume.pdf` with an approved PDF, or update the private source and run `npm run images`.
+2. Review the approved résumé before public launch; see [Updating the résumé](#updating-the-résumé) for the replacement and deployment steps.
 3. Add formal proceedings/DOI links when the accepted papers are published. Confirm optional career history and recheck live demos before launch.
 4. Set **`SITE_URL`** to your real HTTPS origin at build time. Canonical URLs, absolute OG image URL, and sitemap entries are generated only when set—no domain is fabricated.
 5. Run build/tests again and review on physical mobile devices. Add production-host security headers using that host's configuration. Demo links are displayed at the owner's request, with availability notes where checks timed out; monitor the linked backends separately.

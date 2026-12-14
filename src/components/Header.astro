@@ -7,12 +7,15 @@ import { identity } from '../data/portfolio';
   <nav aria-label="Main navigation">
     <a href="/#projects">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/#education">Education</a><a href="/#research">Research</a><a href="/#contact">Contact</a>
   </nav>
-  <a class="header-contact header-resume" href={identity.resumeDownload} download="Yogesh_Berwal_Resume.pdf">Résumé <Arrow diagonal /></a>
+  <a class="header-contact header-resume" href={identity.resumeDownload} data-resume-download>Résumé <Arrow diagonal /></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
-    <a href="/#projects">Selected work</a><a href="/#experience">Experience</a><a href="/#about">About me</a><a href="/#education">Education</a><a href="/#research">Research</a><a href={identity.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={identity.resumeDownload} download="Yogesh_Berwal_Resume.pdf">Download résumé ↓</a><a href="/#contact">Get in touch</a>
+    <a href="/#projects">Selected work</a><a href="/#experience">Experience</a><a href="/#about">About me</a><a href="/#education">Education</a><a href="/#research">Research</a><a href={identity.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={identity.resumeDownload} data-resume-download>Download résumé ↓</a><a href="/#contact">Get in touch</a>
   </nav>
 </header>
+<script>
+  import '../scripts/resume-download';
+</script>
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const menu = document.querySelector<HTMLElement>('#mobile-nav');

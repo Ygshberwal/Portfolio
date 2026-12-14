@@ -24,6 +24,20 @@ test('hero is portrait-led with LinkedIn and a genuine résumé download', async
   await page.screenshot({ path: `test-results/portrait-hero-${info.project.name}.png` });
 });
 
+test('résumé links show an error instead of downloading a missing or invalid file', async ({ page }) => {
+  await page.route('**/resume.pdf', route => route.fulfill({ status: 404, body: 'not found' }));
+  await page.goto('/');
+  const downloadPromise = page.waitForEvent('download', { timeout: 1000 }).catch(() => null);
+  const dialogPromise = page.waitForEvent('dialog').then(async dialog => {
+    const message = dialog.message();
+    await dialog.accept();
+    return message;
+  });
+  await page.locator('.hero .resume-link').click();
+  expect(await dialogPromise).toContain('résumé is temporarily unavailable');
+  expect(await downloadPromise).toBeNull();
+});
+
 test('FlowBoard has all three requested links and an uncropped planner', async ({ page }) => {
   await page.goto('/work/flowboard/');
   const actions = page.getByRole('group', { name: 'FlowBoard links' });
