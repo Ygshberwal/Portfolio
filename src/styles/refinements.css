@@ -415,6 +415,99 @@
     align-items: start;
   }
 
+  .personal-chapter.company-chapter,
+  .personal-chapter.archive-chapter {
+    display: block;
+  }
+
+  .personal-chapter-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    margin-bottom: 24px;
+  }
+
+  .personal-chapter-heading > .micro {
+    color: var(--green);
+    flex: 0 0 auto;
+  }
+
+  .personal-chapter-heading h3 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 450;
+    line-height: 1.15;
+  }
+
+  .personal-chapter-heading p {
+    margin-top: 7px;
+    max-width: 560px;
+  }
+
+  .company-chapter .hockey-gallery {
+    max-width: 980px;
+    margin-inline: auto;
+  }
+
+  .archive-chapter {
+    margin-top: clamp(60px, 8vw, 110px);
+  }
+
+  .archive-viewport {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green) var(--line);
+    padding-bottom: 12px;
+  }
+
+  .archive-track {
+    display: flex;
+    align-items: start;
+    gap: clamp(18px, 2.4vw, 34px);
+    width: max-content;
+  }
+
+  .archive-photo {
+    --archive-image-height: clamp(330px, 50vh, 480px);
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    width: calc(var(--archive-image-height) * var(--archive-image-ratio));
+    margin: 0;
+  }
+
+  .archive-photo .photo-frame {
+    width: 100%;
+    height: var(--archive-image-height);
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    aspect-ratio: var(--photo-ratio);
+  }
+
+  .archive-photo .photo-viewport {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .archive-photo figcaption {
+    margin-top: 10px;
+  }
+
+  .personal-socials {
+    margin-top: 72px;
+  }
+
   .beyond-note {
     margin-top: 35px;
     font-size: 13px;
@@ -637,19 +730,6 @@
     max-width: 430px;
   }
 
-  .outdoor-heading {
-    margin-top: 75px;
-  }
-
-  .outdoor-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-    max-width: 980px;
-    margin-inline: auto;
-    align-items: start;
-  }
-
   .personal-socials {
     border-top: 1px solid var(--line);
     margin-top: 45px;
@@ -692,8 +772,9 @@
     .contact-profile-links a { font-size: 12px; }
     .personal-chapter { flex-direction: column; gap: 15px; }
     .personal-chapter p { font-size: 11px; }
-    .outdoor-gallery { gap: 28px; grid-template-columns: 1fr; }
-    .outdoor-gallery figure { width: 100%; max-width: 420px; margin-inline: auto; }
+    .archive-chapter { margin-top: 58px; }
+    .archive-photo { --archive-image-height: clamp(250px, 72vw, 300px); }
+    .archive-viewport { margin-inline: calc((100vw - 100%) / -2); padding-inline: max(20px, calc((100vw - 100%) / 2)); }
     .personal-socials p { font-size: 22px; }
     .supporting-work { margin-top: 40px; }
     .supporting-work ul { grid-template-columns: 1fr; gap: 0; }
@@ -721,7 +802,7 @@
     .paper-summary { font-size: 12px; }
     .paper-bottom { display: block; }
     .paper-status { font-size: 9px; margin-block: 20px 10px; }
-    .hockey-gallery { grid-template-columns: 1fr; gap: 30px; }
+    .hockey-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .beyond-note { font-size: 12px; }
     .project-gallery figure { padding: 12px; }
     .project-gallery figcaption { display: block; font-size: 9px; }
@@ -729,6 +810,10 @@
     .owner-story { grid-template-columns: 1fr; gap: 16px; padding-block: 23px; }
     .owner-story p { font-size: 23px; }
     .paper-callout { align-items: start; flex-direction: column; gap: 8px; }
+  }
+
+  @media (min-width: 761px) and (max-width: 1099px) {
+    .archive-photo { --archive-image-height: clamp(320px, 43vw, 410px); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -742,7 +827,10 @@
   @media print {
     .hero-portrait { max-width: 180px; }
     .hero-portrait { transform: none !important; }
-    .outdoor-gallery { max-width: 350px; }
+    .archive-viewport { overflow: visible; }
+    .archive-track { width: auto; flex-wrap: wrap; }
+    .archive-track { gap: 18px; }
+    .archive-photo { --archive-image-height: 260px; }
     .timeline, .education-list { border-left: 0; }
     .experience::before, .education-list > li::before { display: none; }
     .profile-photo, .education-photo, .hockey-gallery { max-width: 250px; }

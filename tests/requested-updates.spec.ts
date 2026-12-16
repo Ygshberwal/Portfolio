@@ -110,7 +110,8 @@ test('personal section includes the outdoors, cricket, and both Instagram profil
   await page.goto('/');
   const section = page.locator('#beyond-code');
   await expect(section).toContainText('cricket');
-  await expect(section.locator('.outdoor-gallery img')).toHaveCount(2);
+  await expect(section.locator('.hockey-gallery img')).toHaveCount(2);
+  await expect(section.locator('.archive-photo img')).toHaveCount(8);
   await expect(section.getByRole('link', { name: 'Personal Instagram' })).toHaveAttribute('href', identity.instagram);
   await expect(section.getByRole('link', { name: 'Photography Instagram' })).toHaveAttribute('href', identity.photography);
   await page.goto('/work/attendance/');

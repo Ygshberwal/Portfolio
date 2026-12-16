@@ -61,6 +61,22 @@ test('native wheel scrolling scrubs the project sequence in both directions', as
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('personal archive pins and scrubs horizontally, then returns to page scrolling', async ({ page }) => {
+  await desktopStory(page);
+  const archive = page.locator('.archive-chapter');
+  await archive.evaluate(element => window.scrollTo(0, element.getBoundingClientRect().top + scrollY - 72));
+  await expect.poll(() => archive.evaluate(element => Math.abs(element.getBoundingClientRect().top - 72) < 3)).toBe(true);
+  const startX = await page.locator('.archive-track').evaluate(element => element.getBoundingClientRect().x);
+  const startY = await page.evaluate(() => scrollY);
+  await page.evaluate(y => window.scrollTo(0, y + 600), startY);
+  await expect.poll(() => page.locator('.archive-track').evaluate(element => element.getBoundingClientRect().x)).toBeLessThan(startX - 100);
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(startY + 100);
+  await page.evaluate(() => window.scrollTo(0, scrollY + 5000));
+  await expect.poll(() => archive.evaluate(element => element.getBoundingClientRect().bottom < 72)).toBe(true);
+  await expect(page.locator('#contact')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('mobile, short screens, and reduced motion use the normal vertical layout', async ({ page }) => {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 650 }]) {
     await page.setViewportSize(viewport);
@@ -80,7 +96,7 @@ test('mobile, short screens, and reduced motion use the normal vertical layout',
 
 test('resizing and changing motion preference cleanly tears down and restores pins', async ({ page }) => {
   await desktopStory(page);
-  await expect(page.locator('.pin-spacer')).toHaveCount(1);
+  await expect(page.locator('.pin-spacer')).toHaveCount(2);
   await chapterPosition(page, 2);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('#projects')).not.toHaveClass(/is-scroll-story/);
@@ -88,13 +104,13 @@ test('resizing and changing motion preference cleanly tears down and restores pi
   await expect(page.locator('.featured-grid')).not.toHaveAttribute('style', /translate/);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect(page.locator('#projects')).toHaveClass(/is-scroll-story/);
-  await expect(page.locator('.pin-spacer')).toHaveCount(1);
+  await expect(page.locator('.pin-spacer')).toHaveCount(2);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.pin-spacer')).toHaveCount(0);
   await expect(page.locator('html')).not.toHaveClass(/motion-ready/);
   await expect(page.locator('.hero-copy')).not.toHaveAttribute('style', /translate/);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(page.locator('.pin-spacer')).toHaveCount(1);
+  await expect(page.locator('.pin-spacer')).toHaveCount(2);
 });
 
 test('print and no-JavaScript layouts never retain horizontal clipping or pin spacers', async ({ page, browser }) => {
@@ -105,7 +121,7 @@ test('print and no-JavaScript layouts never retain horizontal clipping or pin sp
   await expect(page.locator('#projects')).not.toHaveClass(/is-scroll-story/);
   await page.emulateMedia({ media: 'screen' });
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
-  await expect(page.locator('.pin-spacer')).toHaveCount(1);
+  await expect(page.locator('.pin-spacer')).toHaveCount(2);
 
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
   const fallback = await context.newPage();

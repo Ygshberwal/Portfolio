@@ -1,6 +1,6 @@
 ---
 import PhotoFrame from './PhotoFrame.astro';
-import { hockeyPhotos, outdoorPhotos } from '../data/media';
+import { hockeyPhotos, personalArchivePhotos } from '../data/media';
 import { identity } from '../data/portfolio';
 import Arrow from './Arrow.astro';
 ---
@@ -8,28 +8,49 @@ import Arrow from './Arrow.astro';
   <div class="section-heading">
     <div>
       <p class="eyebrow">AWAY FROM THE KEYBOARD</p>
-      <h2 id="beyond-title">Curiosity doesn't end<br /><em>at the keyboard.</em></h2>
+      <h2 id="beyond-title">A life beyond<br /><em>the desk.</em></h2>
     </div>
-    <p>On a field, out on a trail,<br />or seeing somewhere new.</p>
+    <p>People, places, and the things<br />that make time away count.</p>
   </div>
-  <div class="personal-chapter"><h3>On the field.</h3><p>Hockey, cricket, and the fun of playing as a team.<br />A favorite memory: gold with IIT Mandi at Aarohan, IIT Ropar, in 2026.</p></div>
-  <div class="hockey-gallery">
-    {hockeyPhotos.map(photo => (
-      <figure>
-        <PhotoFrame image={photo} sizes="(max-width: 760px) 90vw, (max-width: 1400px) 44vw, 600px" />
-        <figcaption>{photo.caption}</figcaption>
-      </figure>
-    ))}
-  </div>
-  <div class="personal-chapter outdoor-heading"><h3>Out in the open.</h3><p>Trekking, travelling, and noticing the details.<br />Photography is another way I like to explore.</p></div>
-  <div class="outdoor-gallery">
-    {outdoorPhotos.map(photo => (
-      <figure>
-        <PhotoFrame image={photo} sizes="(max-width: 760px) 90vw, 470px" />
-        <figcaption>{photo.caption}</figcaption>
-      </figure>
-    ))}
-  </div>
+
+  <section class="personal-chapter company-chapter" aria-labelledby="company-title">
+    <div class="personal-chapter-heading">
+      <span class="micro">01</span>
+      <div>
+        <h3 id="company-title">In good company.</h3>
+        <p>Hockey, cricket, friendships, and memories made together.</p>
+      </div>
+    </div>
+    <div class="hockey-gallery">
+      {hockeyPhotos.map(photo => (
+        <figure>
+          <PhotoFrame image={photo} sizes="(max-width: 760px) 90vw, 44vw" />
+          <figcaption>{photo.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="personal-chapter archive-chapter" aria-labelledby="archive-title">
+    <div class="personal-chapter-heading">
+      <span class="micro">02</span>
+      <div>
+        <h3 id="archive-title">Beyond the desk.</h3>
+        <p>Trails, quiet views, new interests, and small adventures.</p>
+      </div>
+    </div>
+    <div class="archive-viewport" role="region" aria-label="Personal photographs" tabindex="0">
+      <div class="archive-track">
+        {personalArchivePhotos.map(photo => (
+          <figure class="archive-photo" style={`--archive-image-ratio: ${photo.width / photo.height}`}>
+            <PhotoFrame image={photo} sizes="(max-width: 760px) 68vw, (max-width: 1099px) 40vw, 35vw" />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <div class="personal-socials">
     <p>A few more moments, beyond this page.</p>
     <div>

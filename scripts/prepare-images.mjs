@@ -19,6 +19,12 @@ const assets = [
   { source: 'PitchPred.jpg', name: 'pitch-presentation', widths: [640, 1200, 1800] },
   { source: 'Trekking.jpeg', name: 'trekking', widths: [640, 1280] },
   { source: 'IMG_4194.JPG', name: 'travel-window', widths: [480, 960] },
+  { source: 'Anime.jpeg', name: 'anime-display', widths: [480, 960] },
+  { source: 'Bouldering.jpg', name: 'bouldering', widths: [640, 1280] },
+  { source: 'Cycling.jpeg', name: 'cycling', widths: [640, 1280] },
+  { source: 'trekking.jpg', name: 'trekking-temple', widths: [640, 1280] },
+  { source: 'Watches.jpeg', name: 'watches', widths: [640, 1280] },
+  { source: 'Beach.jpeg', name: 'beach', widths: [640, 1280] },
 ];
 
 // This is an optional maintainer command, not a build prerequisite. Public

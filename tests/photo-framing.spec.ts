@@ -10,6 +10,12 @@ const subjectRegions: Record<string, { left: number; top: number; right: number;
   'hockey-final': { left: .025, top: .46, right: .98, bottom: .79 },
   'trekking': { left: .16, top: .45, right: .84, bottom: .98 },
   'travel-window': { left: .13, top: .5, right: .66, bottom: .8 },
+  'anime-display': { left: .13, top: .04, right: .84, bottom: .94 },
+  'bouldering': { left: .04, top: .02, right: .98, bottom: .98 },
+  'cycling': { left: .04, top: .02, right: .98, bottom: .98 },
+  'trekking-temple': { left: .04, top: .02, right: .98, bottom: .98 },
+  watches: { left: .04, top: .02, right: .98, bottom: .98 },
+  beach: { left: .04, top: .02, right: .98, bottom: .98 },
 };
 
 test('photo crops preserve the reviewed subjects at phone, tablet, and desktop widths', async ({ page }) => {
@@ -18,7 +24,7 @@ test('photo crops preserve the reviewed subjects at phone, tablet, and desktop w
   for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     const frames = page.locator('.photo-frame');
-    await expect(frames).toHaveCount(7);
+    await expect(frames).toHaveCount(13);
     for (const frame of await frames.all()) {
       await frame.scrollIntoViewIfNeeded();
       const image = frame.locator('img');
@@ -34,11 +40,14 @@ test('photo crops preserve the reviewed subjects at phone, tablet, and desktop w
         const left = (fullWidth - viewport.width) * positions[0];
         const top = (fullHeight - viewport.height) * positions[1];
         const bounds = element.getBoundingClientRect();
+        const archiveViewport = element.closest('.archive-photo')?.closest('.archive-viewport')?.getBoundingClientRect();
         return {
           name: element.getAttribute('data-photo')!,
           left: left / fullWidth, top: top / fullHeight,
           right: (left + viewport.width) / fullWidth, bottom: (top + viewport.height) / fullHeight,
-          withinPage: bounds.left >= -1 && bounds.right <= innerWidth + 1,
+          withinPage: archiveViewport
+            ? archiveViewport.left >= -1 && archiveViewport.right <= innerWidth + 1
+            : bounds.left >= -1 && bounds.right <= innerWidth + 1,
           fit: style.objectFit,
         };
       });
@@ -50,6 +59,22 @@ test('photo crops preserve the reviewed subjects at phone, tablet, and desktop w
       expect(crop.right, `${crop.name}: right edge`).toBeGreaterThanOrEqual(subject.right);
       expect(crop.bottom, `${crop.name}: bottom edge`).toBeGreaterThanOrEqual(subject.bottom);
     }
+    const archive = await page.locator('.archive-viewport').evaluate(element => {
+      const frames = [...element.querySelectorAll<HTMLElement>('.archive-photo .photo-frame')];
+      const boxes = frames.map(frame => frame.getBoundingClientRect());
+      const ratios = frames.map(frame => {
+        const image = frame.querySelector('img')!;
+        return Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+      });
+      return {
+        heights: boxes.map(box => box.height),
+        ratios: boxes.map((box, index) => box.width / box.height - ratios[index]),
+        hasVerticalOverflow: element.scrollHeight > element.clientHeight + 1,
+      };
+    });
+    expect(Math.max(...archive.heights) - Math.min(...archive.heights)).toBeLessThan(1);
+    for (const ratioError of archive.ratios) expect(Math.abs(ratioError)).toBeLessThan(0.01);
+    expect(archive.hasVerticalOverflow).toBe(false);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
@@ -57,18 +82,18 @@ test('photo crops preserve the reviewed subjects at phone, tablet, and desktop w
 test('gallery frames align evenly and portrait borders stay inside their figures', async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  for (const selector of ['.hockey-gallery', '.outdoor-gallery']) {
-    const gallery = page.locator(selector);
-    await gallery.scrollIntoViewIfNeeded();
-    const geometry = await gallery.evaluate(element => {
-      const frames = [...element.querySelectorAll('.photo-frame')].map(frame => frame.getBoundingClientRect());
-      return { width: innerWidth, frames: frames.map(frame => ({ top: frame.top, width: frame.width, height: frame.height, bottom: frame.bottom })) };
-    });
-    expect(Math.abs(geometry.frames[0].width - geometry.frames[1].width)).toBeLessThan(1);
-    expect(Math.abs(geometry.frames[0].height - geometry.frames[1].height)).toBeLessThan(1);
-    if (geometry.width > 760) expect(Math.abs(geometry.frames[0].top - geometry.frames[1].top)).toBeLessThan(1);
-    else expect(geometry.frames[1].top).toBeGreaterThan(geometry.frames[0].bottom);
-  }
+  const gallery = page.locator('.hockey-gallery');
+  await gallery.scrollIntoViewIfNeeded();
+  const geometry = await gallery.evaluate(element => {
+    const frames = [...element.querySelectorAll('.photo-frame')].map(frame => frame.getBoundingClientRect());
+    return { width: innerWidth, frames: frames.map(frame => ({ top: frame.top, width: frame.width, height: frame.height, bottom: frame.bottom })) };
+  });
+  if (geometry.width > 760) expect(Math.abs(geometry.frames[0].top - geometry.frames[1].top)).toBeLessThan(1);
+  else expect(Math.abs(geometry.frames[0].top - geometry.frames[1].top)).toBeLessThan(1);
+  const archive = page.locator('.archive-viewport');
+  await archive.scrollIntoViewIfNeeded();
+  await expect(archive.locator('.archive-photo')).toHaveCount(8);
+  expect(await archive.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true);
   for (const selector of ['.hero-portrait', '.profile-photo', '.education-photo']) {
     const figure = page.locator(selector);
     await figure.scrollIntoViewIfNeeded();

@@ -45,18 +45,54 @@ export const hockeyPhotos: PortfolioImage[] = [
   },
 ];
 
-export const outdoorPhotos: PortfolioImage[] = [
+export const personalArchivePhotos: PortfolioImage[] = [
   {
     base: 'trekking', width: 3024, height: 4032, variants: [640, 1280],
-    alt: 'Yogesh taking a break on a trek, looking out across green hills.',
-    caption: 'A pause on the trail. A different pace from the working week.',
+    alt: 'Yogesh sitting on a mountain trail with a walking stick, looking across the valley.',
+    caption: 'A pause on the trail.',
     framing: { ratio: '3 / 4', position: '50% 50%' },
   },
   {
-    base: 'travel-window', width: 1670, height: 2969, variants: [480, 960],
-    alt: 'Yogesh looking through a window toward a mountain landscape.',
-    caption: 'Somewhere new, with a view worth stopping for.',
-    framing: { ratio: '3 / 4', position: '50% 45%' },
+    base: 'trekking-temple', width: 2397, height: 3260, variants: [640, 1280],
+    alt: 'Yogesh standing beside a stone temple structure on a trek.',
+    caption: 'On the top of Asia\'s largest monolith.',
+    framing: { ratio: '3 / 4', position: '50% 50%' },
+  },
+  {
+    base: 'cycling', width: 6048, height: 8064, variants: [640, 1280],
+    alt: 'Yogesh standing beside a bicycle on a mountain trail.',
+    caption: 'Mountain biking on my mountain bike.',
+    framing: { ratio: '3 / 4', position: '50% 50%' },
+  },
+  {
+    base: 'beach', width: 5712, height: 4284, variants: [640, 1280],
+    alt: 'Yogesh standing by the sea on a rocky beach.',
+    caption: 'A day by the sea.',
+    framing: { ratio: '4 / 3', position: '50% 50%' },
+  },
+  // {
+  //   base: 'travel-window', width: 1670, height: 2969, variants: [480, 960],
+  //   alt: 'Yogesh looking through a window toward mountains and trees.',
+  //   caption: 'Somewhere in Kashmir. Mountains covered in snow.',
+  //   framing: { ratio: '3 / 4', position: '50% 45%' },
+  // },
+  {
+    base: 'bouldering', width: 3840, height: 2160, variants: [640, 1280],
+    alt: 'Yogesh bouldering on an indoor climbing wall.',
+    caption: 'Bouldering and keeping my motor skills sharp.',
+    framing: { ratio: '16 / 9', position: '50% 50%' },
+  },
+  {
+    base: 'watches', width: 3921, height: 4102, variants: [640, 1280],
+    alt: 'A collection of wristwatches arranged in a watch case.',
+    caption: 'My small watch collection.',
+    framing: { ratio: '3921 / 4102', position: '50% 50%' },
+  },
+  {
+    base: 'anime-display', width: 3326, height: 5219, variants: [480, 960],
+    alt: 'Anime artwork displayed on a computer monitor.',
+    caption: 'Anime paglu.',
+    framing: { ratio: '3326 / 5219', position: '50% 50%' },
   },
 ];
 

@@ -55,7 +55,7 @@ export function initializeScrollExperience() {
       }
     }, { threshold: 0.12 });
     document.querySelectorAll(
-      '.experience h3, .about-copy, .skills-heading, .skill-group, .education-list h3, .paper-list > li, .hockey-gallery, .outdoor-gallery, .contact-section h2',
+      '.experience h3, .about-copy, .skills-heading, .skill-group, .education-list h3, .paper-list > li, .hockey-gallery, .archive-viewport, .contact-section h2',
     ).forEach(element => reveals.observe(element));
 
     media.add('(min-width: 1100px) and (min-height: 740px)', () => {
@@ -169,6 +169,35 @@ export function initializeScrollExperience() {
         section.classList.remove('is-scroll-story');
         delete section.dataset.activeChapter;
         chapters.forEach(chapter => chapter.removeAttribute('aria-current'));
+      };
+    });
+
+    media.add('(min-width: 1100px) and (min-height: 740px)', () => {
+      const section = document.querySelector<HTMLElement>('.archive-chapter');
+      const viewport = section?.querySelector<HTMLElement>('.archive-viewport');
+      const track = section?.querySelector<HTMLElement>('.archive-track');
+      if (!section || !viewport || !track) return;
+
+      const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const tween = gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          id: 'personal-archive',
+          trigger: section,
+          start: 'top 72px',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.55,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      return () => {
+        gsap.set(track, { clearProps: 'transform' });
+        tween.scrollTrigger?.kill();
+        tween.kill();
       };
     });
 
